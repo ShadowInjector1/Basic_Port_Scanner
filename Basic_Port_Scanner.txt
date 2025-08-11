@@ -1,0 +1,77 @@
+import socket
+
+💡 This imports Python’s socket module.
+The socket module lets your program connect to network addresses and ports.
+We will use it to check if a port is open or closed.
+
+
+# Function to scan ports
+def scan_ports(target):
+
+💡 This defines a function named scan_ports.
+
+It takes one input target (the website or IP you want to scan).
+
+
+    print(f"\n🔍 Scanning target: {target}\n")
+
+💡 This prints which target you are scanning.
+The f"" is an f-string, which allows us to put variables directly inside {}.
+
+
+    for port in range(1, 1025):  # Scans ports 1 to 1024
+
+💡 This loop will go through port numbers 1 to 1024.
+Port 80 = HTTP, Port 443 = HTTPS, etc.
+We use this range to check common service ports.
+
+
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+💡 This creates a new network socket.
+
+AF_INET means IPv4 address
+
+SOCK_STREAM means TCP connection
+
+
+        socket.setdefaulttimeout(0.5)
+
+💡 This sets a timeout of 0.5 seconds.
+If a port doesn’t respond quickly, we skip it instead of waiting too long.
+
+
+        result = sock.connect_ex((target, port))
+
+💡 This tries to connect to the target on the given port.
+connect_ex() returns:
+
+0 → connection successful (port is open)
+
+Any other number → connection failed (port closed)
+
+
+        if result == 0:
+
+            print(f"✅ Port {port} is OPEN")
+
+💡 If the result is 0, it means the port is open — so we print it.
+
+
+        sock.close()
+
+💡 This closes the socket after testing the port.
+We must close it to avoid using too many system resources.
+
+
+# User input
+target_ip = input("Enter target IP or website: ")
+
+💡 This asks the user to type the IP address or website name of the target.
+Example: scanme.nmap.org (safe to scan).
+
+
+scan_ports(target_ip)
+
+💡 This calls the scan_ports function with the user’s input as the target.
+

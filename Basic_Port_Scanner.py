@@ -1,0 +1,15 @@
+import socket
+
+def scan_ports(target):
+    print(f"\n Scanning target: {target}\n")
+
+    for port in range(1,1025):
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        socket.setdefaulttimeout(0.5)
+        result = sock.connect_ex((target, port))
+        if result == 0 :
+            print(f"Port {port} is OPEN")
+        sock.close()
+
+target_ip=input("Enter target IP or Website: ")
+scan_ports(target_ip)
